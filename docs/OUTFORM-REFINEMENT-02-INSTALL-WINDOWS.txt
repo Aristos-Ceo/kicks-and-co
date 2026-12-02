@@ -1,0 +1,32 @@
+KICKS AND CO. REFINEMENT 02 — WINDOWS INSTALLATION / ROLLBACK
+
+SOURCE OF TRUTH
+Apply this overlay to the extracted Kicks and Co.-Complete-Edition (3).zip project only. Do not apply it to BITE RIOT or an older Kicks and Co. project archive.
+
+1. STOP the development server and close any process writing into the project.
+
+2. BACK UP the files listed in Kicks and Co.-REFINEMENT-02-MANIFEST.md. The patch archive preserves the original relative paths under the project root. Back up every path in the manifest before extraction.
+
+3. EXTRACT the ZIP directly into the Kicks and Co. project root and allow replacement of files when prompted. Do not extract into a nested subfolder.
+
+4. From PowerShell in the project root run:
+
+   npm.cmd ci
+   npm.cmd run typecheck
+   npm.cmd run lint
+   npm.cmd run build
+   npm.cmd run dev
+
+5. VISUAL QA
+   Check /, /shop and /categories first. Verify the three floating loading sneakers, bottom progress bar and non-overlapping Kicks and Co. wordmark. Verify all five homepage hero choices. Verify the Shop shows all catalogue products immediately, has no desktop sidebar and no Show More button, and exposes all six category buttons. Verify all six category cards and their destinations.
+
+   Test widths: 320, 360, 375, 390, 414, 430, 600, 768, 900, 1024, 1280, 1440 and 1920px.
+
+ROLLBACK
+Restore every backed-up path from your backup folder to the project root, preserving its relative directory structure. Remove newly introduced paths that did not exist before applying the patch; the manifest marks new files. Keep the backup until the updated site has passed your local checks.
+
+NOTES
+- This is a root-relative overlay patch, not a standalone complete project archive.
+- Do not copy node_modules, .next, .env files, credentials or Git history from this ZIP.
+- The local build in the preparation environment could not load Linux SWC. Run the production build on the target Windows environment.
+- No real payment processing is introduced.

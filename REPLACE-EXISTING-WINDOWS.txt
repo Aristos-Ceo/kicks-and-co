@@ -1,0 +1,32 @@
+KICKS AND CO. — COMPLETE REPLACEMENT SOURCE
+====================================
+
+This archive contains the complete Kicks and Co. project source and public assets. It is not a patch overlay. Do not install any of the earlier patch ZIPs on top of it.
+
+SAFE REPLACEMENT (RECOMMENDED)
+1. Stop the running Next.js server with Ctrl+C.
+2. Make a backup copy of your current Kicks and Co.-Complete-Edition folder.
+3. Extract this ZIP. It contains the folder Kicks and Co.-Complete-Edition.
+4. Open the extracted Kicks and Co.-Complete-Edition folder in VS Code. For a clean replacement, rename your old folder as a backup and use this extracted folder in its place.
+5. Copy your existing .env.local into the new project root if you use Supabase. This archive intentionally does not contain secrets or .env.local.
+6. In PowerShell, from the new project root, run:
+
+   npm.cmd ci
+   npm.cmd run typecheck
+   npm.cmd run lint
+   npm.cmd run dev
+
+7. Open http://localhost:3000.
+
+PRODUCTION CHECK
+After setting the correct production environment variables and applying the existing Supabase migrations, run:
+
+   npm.cmd run build
+   npm.cmd run start
+
+IMPORTANT
+- Node.js 20 is specified in .nvmrc.
+- node_modules, .next, .git, local environment files and build caches are excluded. Install dependencies on the target Windows machine with npm.cmd ci so Next.js installs the correct Windows SWC binary.
+- Keep your .env.local private. Never paste service-role keys into frontend code or commit them.
+- Existing Supabase schema, RLS policies and application features are retained. Review and apply the SQL migrations in supabase/migrations only if your database has not already applied them.
+- This project includes demonstration catalogue and checkout behaviour. Do not treat demo checkout, sample stock, or illustrative product information as proof of live fulfilment or payment processing.

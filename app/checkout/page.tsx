@@ -1,0 +1,1 @@
+import PageShell from '@/components/page-shell';import CheckoutForm from '@/components/checkout-form';export default function Checkout(){return <PageShell><div className="page-intro"><span className="eyebrow">SECURE CHECKOUT DEMO</span><h1>ALMOST <em>YOURS.</em></h1><p>This preview does not collect card details or process real payments.</p></div><CheckoutForm/></PageShell>}

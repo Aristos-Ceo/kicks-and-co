@@ -1,0 +1,21 @@
+'use server';
+import {z} from 'zod';import {redirect} from 'next/navigation';import {createSupabaseServerClient} from '@/lib/supabase/server';
+type AuthState={error?:string;success?:string};
+const credentials=z.object({email:z.string().email(),password:z.string().min(8)});
+export async function signInAction(_prev:AuthState,formData:FormData){const parsed=credentials.safeParse({email:formData.get('email'),password:formData.get('password')});if(!parsed.success)return{error:'Enter a valid email and a password of at least 8 characters.'};const supabase=await createSupabaseServerClient();if(!supabase)return{error:'Supabase is not configured. Add your project URL and anon key first.'};const{error}=await supabase.auth.signInWithPassword(parsed.data);if(error)return{error:error.message};redirect('/account')}
+export async function signUpAction(_prev:AuthState,formData:FormData){const parsed=credentials.extend({name:z.string().min(2)}).safeParse({email:formData.get('email'),password:formData.get('password'),name:formData.get('name')});if(!parsed.success)return{error:'Enter your name, a valid email and a password of at least 8 characters.'};const supabase=await createSupabaseServerClient();if(!supabase)return{error:'Supabase is not configured. Add your project URL and anon key first.'};const{error}=await supabase.auth.signUp({email:parsed.data.email,password:parsed.data.password,options:{data:{full_name:parsed.data.name},emailRedirectTo:`${process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000'}/auth/callback?next=/account`}});if(error)return{error:error.message};return{success:'Check your email to confirm your Kicks and Co. account.'}}
+export async function resetPasswordAction(_prev:AuthState,formData:FormData){const email=z.string().email().safeParse(formData.get('email'));if(!email.success)return{error:'Enter a valid email address.'};const supabase=await createSupabaseServerClient();if(!supabase)return{error:'Supabase is not configured.'};const{error}=await supabase.auth.resetPasswordForEmail(email.data,{redirectTo:`${process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000'}/auth/callback?next=/account/update-password`});if(error)return{error:error.message};return{success:'If that email is registered, a password reset link will be sent.'}}
+export async function signOutAction(){const supabase=await createSupabaseServerClient();if(supabase)await supabase.auth.signOut();redirect('/')}
+
+export async function updatePasswordAction(_prev:AuthState,formData:FormData){const parsed=z.object({password:z.string().min(8)}).safeParse({password:formData.get('password')});if(!parsed.success)return{error:'Use a password with at least 8 characters.'};const supabase=await createSupabaseServerClient();if(!supabase)return{error:'Supabase is not configured.'};const{error}=await supabase.auth.updateUser({password:parsed.data.password});if(error)return{error:error.message};return{success:'Your password has been updated. You can now use it to sign in.'}}
+export async function updateProfileAction(formData:FormData){const name=z.string().min(2).max(100).safeParse(formData.get('full_name'));if(!name.success)throw new Error('Enter a valid name.');const supabase=await createSupabaseServerClient();if(!supabase)throw new Error('Supabase is not configured.');const{data:{user}}=await supabase.auth.getUser();if(!user)redirect('/account/login');const{error}=await supabase.from('profiles').update({full_name:name.data}).eq('id',user.id);if(error)throw new Error(error.message);redirect('/account?updated=1')}
+
+export async function resendVerificationAction(_prev: AuthState, formData: FormData) {
+  const email = z.string().email().safeParse(formData.get('email'));
+  if (!email.success) return { error: 'Enter a valid email address.' };
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { error: 'Supabase is not configured.' };
+  const { error } = await supabase.auth.resend({ type: 'signup', email: email.data, options: { emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/auth/callback?next=/account` } });
+  if (error) return { error: error.message };
+  return { success: 'If the address has a pending confirmation, a new link will be sent.' };
+}

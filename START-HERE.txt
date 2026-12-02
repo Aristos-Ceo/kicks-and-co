@@ -1,0 +1,37 @@
+KICKS AND CO. — COMPLETE ROTATIONS 006–014
+
+This is the updated full Kicks and Co. Next.js + React + TypeScript project. It includes the five-font design system, original Kicks and Co. mark, white floating-sneaker loader, five-colourway hero, interactive nine-silhouette rotation showcase, Current Edit, Modern Rotation, Product Anatomy, collaborations page, mobile shopping dock, customer address book, protected admin workspace and supplied assets.
+
+OPEN THE CORRECT FOLDER
+1. Extract this ZIP.
+2. Open VS Code > File > Open Folder.
+3. Select the Kicks and Co.-Complete-Edition folder (the one containing package.json).
+4. Open Terminal > New Terminal.
+
+RUN LOCALLY (Windows PowerShell)
+  npm.cmd install
+  Copy-Item .env.example .env.local
+  npm.cmd run dev
+
+Then open http://localhost:3000
+
+SUPABASE SETUP
+1. Enter NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.
+2. Run supabase/migrations/0001_outform_schema.sql, then supabase/migrations/0002_customer_addresses.sql in a dedicated Supabase project.
+3. Run supabase/seed.sql.
+4. Create/sign up the admin account and promote its profiles.role to 'admin' in Supabase SQL Editor.
+5. Configure Auth Site URL and redirect allow-list for /auth/callback on localhost and the deployment domain.
+
+STACK
+- Next.js 15 App Router / React 19 / TypeScript
+- Tailwind CSS 4 / Motion for React / GSAP
+- Supabase SSR / PostgreSQL / Auth / RLS
+- React Hook Form / Zod / Lucide React
+
+IMPORTANT
+- Checkout is demo-only: no card details, no payment, no paid DB order and no stock reservation.
+- Cart and wishlist are browser-local.
+- Supabase credentials, node_modules and .env.local are not included.
+- Verify all product images/model mappings, stock, pricing, size guidance, shipping and legal details before commercial use.
+- TypeScript syntax transpilation and static asset/route checks passed. Full semantic typecheck, ESLint, production build, browser and live Supabase/RLS tests could not be run in this packaging environment; see docs/MASTER-PROMPT-COVERAGE.md.
+- This project is independent of BITE RIOT. Do not merge their source, assets, credentials, GitHub repositories or deployments.

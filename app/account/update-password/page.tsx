@@ -1,0 +1,1 @@
+import PageShell from '@/components/page-shell';import UpdatePasswordForm from '@/components/update-password-form';export default function UpdatePassword(){return <PageShell><div className="auth-wrap"><UpdatePasswordForm/></div></PageShell>}

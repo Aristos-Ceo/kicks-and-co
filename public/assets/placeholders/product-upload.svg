@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <rect width="1200" height="900" fill="#F1F0EB"/>
+  <circle cx="600" cy="420" r="245" fill="#E5E8EC"/>
+  <path d="M270 520c90-12 171-56 232-143l94-112c18-22 48-25 69-7l111 94c36 30 77 48 123 56l88 15c37 6 65 38 65 76v48H270v-27Z" fill="#D5D9DE" stroke="#8793A2" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m600 265 105 88m-142-43 106 89m-145-42 108 88" stroke="#A3ACB6" stroke-width="13" stroke-linecap="round"/>
+  <path d="M270 547h782" stroke="#101D35" stroke-width="8" stroke-linecap="round"/>
+  <text x="600" y="690" fill="#101D35" font-family="Arial,sans-serif" font-size="42" font-weight="700" text-anchor="middle" letter-spacing="8">OUTFORM</text>
+  <text x="600" y="742" fill="#657184" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" letter-spacing="5">PRODUCT IMAGE PLACEHOLDER</text>
+</svg>

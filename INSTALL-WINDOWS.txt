@@ -1,0 +1,33 @@
+KICKS AND CO. — COMPLETE ROTATIONS 006–014
+
+This ZIP contains the full updated Kicks and Co. project source, not a small patch. It includes the five-font system, original mark, white sneaker loader, five-colourway hero, interactive nine-silhouette showcase, Current Edit, Modern Rotation, Product Anatomy, collaborations page, mobile dock, account address book, existing storefront/account/admin features and supplied assets.
+
+INSTALL
+1. Extract this ZIP to a new folder, for example Desktop\Kicks and Co.-COMPLETE.
+2. Open that extracted folder in VS Code (File > Open Folder). It must be the folder containing package.json.
+3. In VS Code Terminal (PowerShell), run:
+
+   npm.cmd install
+
+4. Copy .env.example to .env.local and enter your own Supabase project URL and anon key. Do not share .env.local or commit it to Git.
+5. In your dedicated Supabase project, run supabase/migrations/0001_outform_schema.sql, then supabase/migrations/0002_customer_addresses.sql, then supabase/seed.sql.
+6. Set the Supabase Auth Site URL and Redirect URLs for localhost and your eventual domain, including /auth/callback.
+7. Promote your intended admin user's profile to role='admin' in Supabase SQL Editor. Never put a service-role key in client code.
+8. Start the website:
+
+   npm.cmd run dev
+
+9. Open http://localhost:3000
+
+CHECK BEFORE DEPLOYMENT
+- npm.cmd run typecheck
+- npm.cmd run lint
+- npm.cmd run build
+- Test sign-up, sign-in, email confirmation, password recovery and account ownership.
+- Test admin access with separate customer and admin accounts and verify RLS.
+- Confirm every image/model/colourway, stock quantity, price and legal policy.
+
+CHECKOUT NOTE
+Checkout is demonstration-only. It does not collect card data, charge a payment method, create a database order, reserve stock or mark an order as paid.
+
+This package does not include node_modules, .env.local, Supabase credentials or a real payment gateway.

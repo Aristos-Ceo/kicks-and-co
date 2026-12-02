@@ -1,0 +1,5 @@
+KICKS AND CO. — FINAL REPLACEMENT PACKAGE
+
+This file is retained for compatibility with the earlier patch lineage. This final ZIP is a COMPLETE PROJECT REPLACEMENT, not one of the earlier 25-file overlay patches.
+
+Use INSTALL-WINDOWS.txt for the correct setup instructions. If you merge this complete project into your existing folder, keep your .env.local, .git and any uncommitted local work. The ZIP intentionally excludes credentials and node_modules.

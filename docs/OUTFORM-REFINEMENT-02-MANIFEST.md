@@ -1,0 +1,85 @@
+# Kicks and Co. Refinement 02 — Patch manifest
+
+- Base: `Kicks and Co.-Complete-Edition (3).zip`
+- Format: root-relative overlay ZIP, not a full project copy
+- Replacements: 56
+- New files: 15
+- ZIP entries: 71
+- Archive: `Kicks and Co.-REFINEMENT-02-PATCH.zip`
+
+## New files
+- `components/auth-page.tsx`
+- `components/discovery-switch.tsx`
+- `components/modern-rotation-card.tsx`
+- `components/route-loading-screen.tsx`
+- `components/shop-hero.tsx`
+- `components/size-guide-experience.tsx`
+- `components/wishlist-sync.tsx`
+- `docs/Kicks and Co.-FINAL-PATCH-INSTALL-WINDOWS.txt`
+- `docs/Kicks and Co.-FINAL-PATCH-MANIFEST.md`
+- `docs/Kicks and Co.-FINAL-PROMPT-COVERAGE.md`
+- `docs/Kicks and Co.-REFINEMENT-02-INSTALL-WINDOWS.txt`
+- `docs/Kicks and Co.-REFINEMENT-02-MASTER-PROMPT.md`
+- `docs/Kicks and Co.-REFINEMENT-02-QA.md`
+- `public/assets/product-anatomy-white-cobalt.png`
+- `public/fonts/README.txt`
+
+## Replaced files
+- `app/account/forgot-password/page.tsx`
+- `app/account/login/page.tsx`
+- `app/account/page.tsx`
+- `app/account/register/page.tsx`
+- `app/actions/admin.ts`
+- `app/actions/auth.ts`
+- `app/actions/newsletter.ts`
+- `app/actions/wishlist.ts`
+- `app/admin/messages/page.tsx`
+- `app/admin/products/new/page.tsx`
+- `app/auth/callback/route.ts`
+- `app/brands/page.tsx`
+- `app/categories/[slug]/page.tsx`
+- `app/categories/page.tsx`
+- `app/collaborations/page.tsx`
+- `app/contact/page.tsx`
+- `app/error.tsx`
+- `app/faq/page.tsx`
+- `app/globals.css`
+- `app/journal/page.tsx`
+- `app/layout.tsx`
+- `app/loading.tsx`
+- `app/new-arrivals/page.tsx`
+- `app/newsletter/unsubscribe/page.tsx`
+- `app/not-found.tsx`
+- `app/outform-redesign.css`
+- `app/privacy/page.tsx`
+- `app/products/[slug]/page.tsx`
+- `app/shop/page.tsx`
+- `app/size-guide/page.tsx`
+- `app/wishlist/page.tsx`
+- `components/admin-data.tsx`
+- `components/auth-form.tsx`
+- `components/brand-experience.tsx`
+- `components/cart-view.tsx`
+- `components/catalog-view.tsx`
+- `components/checkout-form.tsx`
+- `components/collection-experience.tsx`
+- `components/contact-form.tsx`
+- `components/fresh-rotation.tsx`
+- `components/intro-loader.tsx`
+- `components/order-confirmation-view.tsx`
+- `components/page-shell.tsx`
+- `components/product-card.tsx`
+- `components/product-detail.tsx`
+- `components/recently-viewed.tsx`
+- `components/scroll-effects.tsx`
+- `components/site-chrome.tsx`
+- `components/storefront.tsx`
+- `components/wishlist-view.tsx`
+- `eslint.config.mjs`
+- `lib/catalog-server.ts`
+- `lib/journal-server.ts`
+- `lib/supabase/server.ts`
+- `middleware.ts`
+- `postcss.config.mjs`
+
+Excluded: `node_modules`, `.next`, `.git`, `.env`, credentials, `tsconfig.tsbuildinfo` and unrelated caches.

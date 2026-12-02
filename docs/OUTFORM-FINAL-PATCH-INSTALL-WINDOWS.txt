@@ -1,0 +1,38 @@
+KICKS AND CO. — FINAL MASTER PROMPT PATCH
+WINDOWS / POWERSHELL INSTALLATION AND ROLLBACK
+
+SOURCE OF TRUTH
+- Apply this patch to the owner-designated latest source: Kicks and Co.-Complete-Edition (3).zip.
+- Do not apply it to an older Kicks and Co. archive.
+- The patch is an overlay. It intentionally does not contain node_modules, .next, .git, .env files or the full project.
+
+INSTALL
+1. Close the running Next.js development server.
+2. Make a full backup of your current project folder. For example, copy `Kicks and Co.-Complete-Edition` to `Kicks and Co.-Complete-Edition-backup`.
+3. Extract `Kicks and Co.-Complete-Edition (3).zip` into a clean folder if you have not already done so.
+4. Extract `Kicks and Co.-FINAL-FULL-PROMPT-PATCH.zip` into a temporary folder.
+5. Copy the contents of the patch's `Kicks and Co.-Complete-Edition` folder into the root of your extracted source project. Preserve all folder paths and allow files to be replaced.
+6. Open PowerShell in the project root (the folder containing package.json).
+7. If dependencies are not installed, run:
+      npm.cmd install
+8. Run the checks:
+      npm.cmd run typecheck
+      npm.cmd run lint
+      npm.cmd run build
+9. Start the site locally:
+      npm.cmd run dev
+10. Inspect the homepage, shop, categories, brands, collections, product detail, cart, wishlist, checkout, account and admin routes at desktop and mobile widths.
+
+IMPORTANT FONT ASSET NOTE
+The requested commercial typefaces (Sneakers Max 100 / Sneaker Sports Font and Sentino) were not included in the supplied source. Do not use unlicensed copies. If Kicks and Co. owns the webfont licence, place the licensed WOFF2 files in `public/fonts` and follow `public/fonts/README.txt` to add the @font-face declarations. Until then, the design uses safe system fallbacks.
+
+SUPABASE NOTE
+The patch uses the existing Supabase schema and existing `wishlist_items` table/RLS. Live authentication, wishlist sync, uploads and admin operations must be tested with the owner's configured Supabase project. Keep service-role credentials in server-only environment variables; never add them to client code or commit `.env` files.
+
+ROLLBACK
+- Stop the dev server.
+- Restore the complete backup made in step 2. This is the safest rollback because the patch replaces existing source files and adds new components/styles/assets.
+- If you cannot restore the whole folder, use the patch manifest in `docs/Kicks and Co.-FINAL-PATCH-MANIFEST.md` to identify the changed/new files. Restore modified files from the backup and remove only files marked NEW.
+
+DELIVERY SCOPE
+This is a source patch, not a standalone runnable project. It relies on the original catalogue, product/campaign images, Supabase configuration and existing application files in the latest source archive.

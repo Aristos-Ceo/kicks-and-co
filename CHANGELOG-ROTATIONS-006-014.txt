@@ -1,0 +1,44 @@
+KICKS AND CO. — ROTATIONS 006–014
+
+Homepage
+- Preserved the five-sneaker interactive hero, colourway-driven themes, new homepage composition and existing supplied visual assets.
+- Connected curated homepage product cards to the current catalogue records when Supabase is configured.
+
+006 Shared design foundation
+- Updated typography, spacing, navigation, frosted-glass surfaces, controls, footer and responsive system.
+
+007 Discovery
+- Rebuilt shop, new arrivals, search and category campaign experiences.
+- Added responsive filters, sort, search, category shortcuts, empty states and load-more.
+
+008 Brands and collections
+- Rebuilt brand directory and individual brand campaign pages.
+- Rebuilt collection directory and four distinct editorial collection pages.
+- Brand, category and collection records are loaded from Supabase when configured.
+
+009 Product experience
+- Rebuilt product detail with gallery, size selection, availability states, add-to-bag, wishlist, delivery/returns notes, accordions and related products.
+- Product catalogue reads database values when configured.
+
+010 Customer shopping
+- Improved size-aware quick add, local cart, wishlist, demo checkout and confirmation.
+- Checkout remains non-payment demo; no paid order is created.
+
+011 Account
+- Added profile editing, password recovery/update callback, account overview and customer-owned order details.
+
+012 Editorial and information
+- Rebuilt journal index/article, lookbook and support/contact experiences.
+- Journal content is DB-backed when Supabase is configured.
+
+013 Admin
+- Added separate admin chrome and dashboard.
+- Added protected product CRUD, order status updates, customer profile correction, brand/category/collection/journal/inventory/content/settings management and newsletter subscriber removal.
+- Server actions verify admin role and use an explicit table allowlist; RLS policies protect data.
+
+014 QA
+- 81 TS/TSX files passed syntax transpilation.
+- CSS brace balance passed.
+- No missing literal asset paths were found.
+- 47 route page files are present.
+- Full dependency install, semantic typecheck, lint, Next production build, browser QA and live Supabase/RLS testing were not run because npm registry access timed out in the packaging environment.
